@@ -143,3 +143,49 @@ llm-bench --endpoint http://127.0.0.1:8000
 
 差距 4.5× (27B) 和 3.2× (35B)。LLM 文件的精度和质量完全相同——
 区别只在于推理引擎是否针对这个模型做了深度优化。
+
+---
+
+## 七、实测：unsloth/qwen4-35b-a3b (Q4_K_S, llama.cpp)
+
+**测试时间**: 2026-12-05 · **硬件**: Apple M4 Max, 128 GB RAM · **引擎**: llama.cpp-mac-arm64-apple-metal-advsimd@2.86.0（非 Splash）· **上下文**: 257,536
+
+### 短上下文 decode（bench.sh 风格 prompt，2048 max tokens）
+
+| 指标 | 数值 |
+|---|---:|
+| Decode 速度 | **72.3 tok/s** |
+| TTFT (53 tok prompt) | 0.167 s |
+| 生成时间 | 28.5 s（含 2016 reasoning tokens） |
+
+### 200K 上下文吞吐（bench_200k.py，4122 行合成遥测 ≈ 200,078 tok prompt + 512 tok 输出）
+
+| 阶段 | Prompt Tokens | TTFT (s) | Prefill (tok/s) | Decode (tok/s) | Wall (s) |
+|---|---:|---:|---:|---:|---:|
+| cold（无缓存） | 200,078 | 197.79 | 1,011.6 | 51.0 | 207.9 |
+| warm（前缀缓存命中） | 200,078 | **0.59** | — | 53.8 | **10.2** |
+
+### 观察
+
+- **前缀缓存效果显著**：同一 prompt 第二次请求 TTFT 从 197.8s → 0.59s（~335×），wall time 207.9s → 10.2s（~20×）。llama.cpp 的 KV cache 复用在此模型上工作正常。
+- **Decode 随上下文衰减**：短上下文 72 tok/s → 200K 上下文 51–54 tok/s（约 -27%），符合 MoE 模型长上下文注意力开销预期。
+- **Prefill 1,012 tok/s**：200K prompt 冷启动需 ~3.3 分钟，属 llama.cpp Metal 后端的正常水平；Splash 引擎若支持此模型应显著更快（参考 Qwen3.6-35B-A3B 的 3.2× 差距）。
+- **Reasoning tokens 占比高**：短 prompt 下 2048 输出中 2016 为 reasoning tokens，实际内容输出少；评估吞吐时需注意统计口径。
+
+原始数据: [results_qwen4_35b.json](results_qwen4_35b.json)
+
+### 官方 llm-benchmark 套件（2026-12-05，ctx 65,536，thinking off）
+
+`./bench.sh`（封装 `llm-benchmark benchmark --tool "LM Studio"`）4/4 场景通过，总时长 3m32s：
+
+| 场景 | 耗时 (s) | tok/s | TTFT (ms) |
+|---|---:|---:|---:|
+| Research & Analysis | 25.9 | 71.0 | 640 |
+| Code Generation | 129.8 | 40.7 | 736 |
+| Agent Workflow | 45.5 | 71.1 | 497 |
+| Role Play & Narrative | 7.0 | 71.4 | 432 |
+| **聚合** | — | **63.6**（prompt=generation） | **576** |
+
+- 峰值内存 36,970 MB（llama-server 进程实测）。
+- 首次以默认 8K ctx 运行时套件中止：模型把 6,022 tokens 全部用于 thinking 而未产出答案；bench.sh 默认改为 64K ctx + thinking off 后通过，且工具确认 "Thinking off confirmed"。
+- 结果已提交平台: https://llm-bench.io/benchmarks/cmx9uild3065k01lmofalruic

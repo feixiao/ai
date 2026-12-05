@@ -32,10 +32,13 @@ LLM 文件（`unsloth/...:UD-Q4_K_M`）本身不是瓶颈——它们是同一�
 brew install incoai/tap/splash
 splash serve --model unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M
 
-# 另一个终端跑 benchmark
+# 另一个终端跑 benchmark (bench.sh 封装官方 llm-benchmark CLI)
 curl -fsSL https://llm-bench.io/install.sh | bash
-./llm-bench-splash-test/bench.sh
+./llm-bench-splash-test/bench.sh [model_id] [context_option] [thinking_mode]
 ```
+
+> **约定**: 本仓库的基准测试统一基于官方 `llm-benchmark` CLI（`bench.sh` 是其封装，
+> 非交互地回答上下文/思考模式提示）。`bench_200k.py` 仅用于超长上下文吞吐加测。
 
 ---
 

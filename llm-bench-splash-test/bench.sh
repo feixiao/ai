@@ -1,66 +1,55 @@
 #!/bin/bash
-# Quick benchmark: compare Splash engine vs llama.cpp speed
-# Usage: ./bench.sh [engine] [model]
-#   engine: splash | llama  (default: splash)
-#   model: 27b | 35b         (default: 27b)
+# Run the official llm-benchmark suite (https://llm-bench.io) against LM Studio.
+# Usage: ./bench.sh [model_id] [context_option] [thinking_mode]
 #
-# Requirements: macOS, Splash CLI or LM Studio with running model
+#   model_id        LM Studio model id, e.g. unsloth/qwen4-35b-a3b
+#                   (default: unsloth/qwen4-35b-a3b)
+#   context_option  1=8K 2=16K 3=32K 4=64K 5=custom   (default: 4)
+#   thinking_mode   1=model default 2=on 3=off        (default: 3)
+#
+# Env overrides:
+#   BENCH_TOOL      tool name for --tool            (default: "LM Studio")
+#   BENCH_ENDPOINT  OpenAI-compatible server URL; when set, used via --endpoint
+#                   instead of --tool (e.g. Splash CLI at http://127.0.0.1:8000)
+#   LLM_BENCHMARK   path to the llm-benchmark binary
+#
+# Notes:
+# - The suite unloads other models, reloads the target at the chosen context,
+#   runs its scenarios and submits results to llm-bench.io on success.
+# - Reasoning-heavy models can burn a small context entirely in thinking tokens
+#   and abort the run; hence the 64K-context default with thinking off.
+# - This LM Studio build serves only the OpenAI-compatible API, which ignores
+#   "thinking off"; the tool then records the run as thinking observed.
 
-set -e
+set -euo pipefail
 
-ENGINE="${1:-splash}"
-MODEL="${2:-27b}"
-ENDPOINT="${3:-http://127.0.0.1:8000}"
-
-# Prompt used for benchmark (from SPEED-Bench style)
-PROMPT='Write a Python function that implements a binary search on a rotated sorted array. Handle edge cases including duplicates and empty arrays. Include type hints and docstrings.'
-TOKENS=2048
-
-echo "=== llm-bench-splash-test: Quick Benchmark ==="
-echo "Engine:  $ENGINE"
-echo "Model:   Qwen3.$([ "$MODEL" = "27b" ] && echo "8" || echo "6)-$([ "$MODEL" = "27b" ] && echo "27B" || echo "35B-A3B")"
-echo "Model file: unsloth/Qwen3.$([ "$MODEL" = "27b" ] && echo "8-27B" || echo "6-35B-A3B")-GGUF:UD-Q4_K_M"
-echo "Endpoint:  $ENDPOINT"
-echo "Tokens:    $TOKENS"
-echo "=============================================="
-
-# Get hardware info
-echo ""
-echo "System:"
-uname -m
-sysctl -n machdep.cpu.brand_string 2>/dev/null || echo "N/A (Apple Silicon)"
-sysctl -n hw.memsize 2>/dev/null | xargs -I{} sh -c 'echo "Total RAM: {} bytes ({} GB)"' 2>/dev/null || echo "N/A"
-
-echo ""
-echo "Benchmarking..."
-echo ""
-
-# Use curl to measure speed
-RESPONSE=$(curl -s -N \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "unsloth/Qwen3.'"$([ "$MODEL" = "27b" ] && echo "8-27B" || echo "6-35B-A3B")'-GGUF:UD-Q4_K_M",
-    "messages": [{"role": "user", "content": "'"${PROMPT}"'"}],
-    "max_tokens": 2048,
-    "stream": true
-  }' \
-  "$ENDPOINT/v1/chat/completions" \
-  2>/dev/null)
-
-# Parse streaming response for tokens/sec
-echo "$RESPONSE" | grep -o '"delta":{"content":"[^}]*}' | head -20 | wc -l | xargs echo "Sample tokens (first 20):"
-
-echo ""
-echo "=== Expected Reference Speeds ==="
-if [ "$MODEL" = "27b" ]; then
-  echo "  llama.cpp: ~16-17 tok/s  (if you see ~74, you're on Splash ✅)"
-  echo "  Splash:    ~74 tok/s"
-else
-  echo "  llama.cpp: ~66-69 tok/s  (if you see ~175, you're on Splash ✅)"
-  echo "  Splash:    ~175-210 tok/s"
+BENCH="${LLM_BENCHMARK:-}"
+if [ -z "$BENCH" ]; then
+  BENCH="$(command -v llm-benchmark || true)"
+fi
+[ -n "$BENCH" ] || BENCH="$HOME/.local/bin/llm-benchmark"
+if [ ! -x "$BENCH" ]; then
+  echo "error: llm-benchmark not found; install with:" >&2
+  echo "  curl -fsSL https://llm-bench.io/install.sh | bash" >&2
+  exit 1
 fi
 
-echo ""
-echo "Note: For full benchmark (speed + quality + memory), install:"
-echo "  curl -fsSL https://llm-bench.io/install.sh | bash"
-echo "  llm-bench"
+MODEL="${1:-unsloth/qwen4-35b-a3b}"
+CTX="${2:-4}"
+THINK="${3:-3}"
+
+echo "=== llm-bench-splash-test: official suite ==="
+echo "Model:    $MODEL"
+echo "Context:  option $CTX (1=8K 2=16K 3=32K 4=64K 5=custom)"
+echo "Thinking: option $THINK (1=default 2=on 3=off)"
+echo
+
+# Answer the interactive prompts non-interactively; trailing newlines cover
+# optional follow-up prompts (KV cache dtype, thinking effort) with defaults.
+if [ -n "${BENCH_ENDPOINT:-}" ]; then
+  printf '%s\n%s\n\n\n\n' "$CTX" "$THINK" |
+    "$BENCH" benchmark --endpoint "$BENCH_ENDPOINT" --model "$MODEL"
+else
+  printf '%s\n%s\n\n\n\n' "$CTX" "$THINK" |
+    "$BENCH" benchmark --tool "${BENCH_TOOL:-LM Studio}" --model "$MODEL"
+fi

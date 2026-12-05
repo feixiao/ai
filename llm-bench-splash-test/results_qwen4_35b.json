@@ -1,0 +1,41 @@
+{
+  "hardware": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 128.0,
+    "arch": "arm64"
+  },
+  "results": [
+    {
+      "phase": "cold",
+      "model": "unsloth/qwen4-35b-a3b",
+      "runtime": "llama.cpp-mac-arm64-apple-metal-advsimd@2.86.0",
+      "arch": "qwen4exp",
+      "quant": "Q4_K_S",
+      "context_length": 257536,
+      "prompt_tokens": 200078,
+      "completion_tokens": 512,
+      "ttft_s": 197.786,
+      "prefill_tps": 1011.59,
+      "decode_tps": 51.03,
+      "generation_time_s": 207.8,
+      "wall_time_s": 207.854,
+      "stop_reason": "maxPredictedTokensReached"
+    },
+    {
+      "phase": "warm",
+      "model": "unsloth/qwen4-35b-a3b",
+      "runtime": "llama.cpp-mac-arm64-apple-metal-advsimd@2.86.0",
+      "arch": "qwen4exp",
+      "quant": "Q4_K_S",
+      "context_length": 257536,
+      "prompt_tokens": 200078,
+      "completion_tokens": 512,
+      "ttft_s": 0.592,
+      "prefill_tps": 337934.2,
+      "decode_tps": 53.77,
+      "generation_time_s": 10.095,
+      "wall_time_s": 10.209,
+      "stop_reason": "maxPredictedTokensReached"
+    }
+  ]
+}
