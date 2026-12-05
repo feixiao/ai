@@ -9,12 +9,10 @@ This repository is a hands-on AI engineering knowledge base and practice playgro
 ## Architecture & Module Structure
 
 - `LangChain/`: Progressive LangChain examples (`ex01` basic QA ~ `ex06` parallel execution and output parsing).
-- `autogenbench/`: AutoGen agent benchmarking and evaluation.
 - `crewai/`: CrewAI projects (`hello_crew`) configuring role-playing agents, task definitions, and tool integration via `uv` / `crewai` CLI.
 - `helloagent/`: Minimal agent and function calling examples using `hello-agents`.
 - `ComfyUI/` & `media/`: Generative AI workflows (Wan2.2, Flux, Z-Image-Turbo, SadTalker, TTS), JSON workflow definitions, benchmark scripts, and Apple Silicon / Mac Studio deployment guides.
-- `intel/` & `ollama/`: Local inference setups, Intel Arc GPU (IPEX-LLM) configurations, and Ollama/ModelScope model guides.
-- `Codex/`: Configuration patterns and environment settings for connecting Codex with local models (LM Studio / Ollama).
+- `ollama/`: Local inference setups and Ollama/ModelScope model guides.
 - `LMStudio/`: Remote connection guides, Tailscale/WireGuard peer-to-peer setup, headless access patterns, and Splash/DFlash2 speculative decoding troubleshooting (`DFlash2_Speculative_Decoding_指南.md`) for LM Studio.
 - `llm-bench-splash-test/`: Apple Silicon Splash vs `llama.cpp` inference benchmarks, DFlash2 draft model pairing guides, and quick diagnostic checklists.
 - `CodeBuddy/`: Skills and Agents migration, deployment scripts, and guides for Tencent CodeBuddy CLI.
@@ -23,7 +21,6 @@ This repository is a hands-on AI engineering knowledge base and practice playgro
 - `OpenCode/`: Configuration patterns, deployment scripts (`install.sh`), and LM Studio local model integration for OpenCode CLI.
 - `PiAgent/`: Configuration patterns, deployment scripts (`install.sh`), Google Gemini Pro integration, and reverse proxy/gateway setups for Pi Agent (`pi` / `pi-coding-agent`).
 - `omp/`: Configuration patterns, deployment scripts (`install.sh`), multi-model roles, and local gateway integration for omp (oh-my-pi) Coding Agent CLI.
-- `TensorFlowLite/`, `PyTorch/`, `spleeter/`: Deep learning experiments and audio source separation scripts.
 - `docs/`: Architecture guides and reference documentation, including OpenMotion quickstart (`openmotion-quickstart.md`) and Video as Code landscape comparison (`video-as-code-comparison.md`).
 
 ## Environment & Common Commands

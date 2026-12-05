@@ -21,7 +21,6 @@
 - [3. 智能编码助手与 CLI 演进生态 (Coding Agent CLI Ecosystem)](#3-智能编码助手与-cli-演进生态-coding-agent-cli-ecosystem)
 - [4. 高性能端侧与本地推理引擎 (Local LLM & Native Inference)](#4-高性能端侧与本地推理引擎-local-llm--native-inference)
 - [5. Prompt 工程、评估与协议规范 (Prompt & MCP)](#5-prompt-工程评估与协议规范-prompt--mcp)
-- [6. 经典机器学习与深度学习基础](#6-经典机器学习与深度学习基础)
 
 ---
 
@@ -35,14 +34,13 @@
 - **[Z-Image-Turbo GGUF 极速出图](./ComfyUI/Z-Image-Turbo_ComfyUI_GGUF_部署指南.md)**：超低步数出图与双流工作流设计。
 - **[Flux.1 on Apple Silicon 部署](./ComfyUI/FLUX_ComfyUI_Apple_Silicon_部署指南.md)**：Mac 平台 MPS 硬件加速下的 Flux.1 最佳实践。
 - **[ComfyUI 工作流合集与性能 Benchmark](./ComfyUI/工作流.md)**：含基准跑分脚本 `comfyui_benchmark.py`。
-- **[多媒体处理工具集](./media/readme.md)**：包含 [TTS 语音合成](./media/TTS.md)、[SadTalker 唇形同步数字人](./media/sadtalker.md) 以及音频分轨 [Spleeter](./spleeter/ReadMe.md)。
+- **[多媒体处理工具集](./media/readme.md)**：包含 [TTS 语音合成](./media/TTS.md) 与 [SadTalker 唇形同步数字人](./media/sadtalker.md)。
 
 ---
 
 ### 2. 多 Agent 框架与智能体实战 (Agentic Workflows)
 
 - **[helloagents](./helloagent/ReadMe.md)**：基于 [hello-agents](https://github.com/datawhalechina/hello-agents) 的轻量级核心智能体原理与实践。
-- **[AutoGenBench](./autogenbench/ReadMe.md)**：多智能体协作性能评测与 AutoGen 基准跑分套件。
 - **[CrewAI](./crewai/ReadMe.md)**：基于角色设定（Role-playing）与团队协作的自动化 Agent 工作流。
 - **[LangChain 进阶范例](./LangChain/ReadMe.md)**：从基础问答（ex01）到复杂并行执行与结构化输出解析（ex06）。
 - **[Go 语言 Agent 生态]**：[adk-go](https://github.com/google/adk-go) 现代化代码优先 Go Agent 工具包。
@@ -70,14 +68,11 @@
 - **[ds4 (DwarfStar)](./ds4/README.md)**：antirez 开源的高性能原生 C 推理引擎与 Coding Agent，支持 DeepSeek V4 Flash/PRO、GLM 5.2 等长上下文模型。
 - **[h3 (MiniMax-H3)](./h3/README.md)**：antirez 开源的原生 C/Metal 音视频 DiT 推理引擎，专为 Mac 统一内存优化。
 - **[Ollama 本地模型矩阵与部署](./ollama/ReadMe.md)**：DeepSeek-R1 系列、Qwen2.5 部署优化及 ModelScope 国内镜像加速。
-- **[Intel 独立显卡 (Arc / IPEX-LLM) 推理指南](./intel/ReadMe.md)**：Intel GPU 驱动安装、IPEX-LLM 部署与 llama.cpp 异构计算。
-- **[硬件选购与性能横向评测](./机器选购.md)**：汇总 M4 Max、M4 Pro、M1 Pro、DGX SPARK 及云端 API 的 Token 生成速率与内存吞吐比。
 
 ---
 
 ### 5. Prompt 工程、评估与协议规范 (Prompt & MCP)
 
-- **Prompt Engineering & Context**：[Prompt 设计指南](./prompt/ReadMe.md) 与 [DeepSeek 专项 Prompting](./prompt/deepseek.md)。
 - **MCP (Model Context Protocol)**：
   - [MCP 中文入门指南](https://github.com/feixiao/MCP-Chinese-Getting-Started-Guide)
   - [FastMCP (Pythonic 构建)](https://github.com/jlowin/fastmcp)
@@ -88,12 +83,3 @@
   - [DeepEval](https://github.com/confident-ai/deepeval)：单元测试级 LLM 应用评估框架。
   - [Ragas](https://github.com/vibrantlabsai/ragas)：RAG 应用全面评估体系。
 
----
-
-### 6. 经典机器学习与深度学习基础
-
-- **基础框架与代码**：[PyTorch 实验](./PyTorch/ReadMe.md)、[TensorFlow Lite 端侧推理](./TensorFlowLite/ReadMe.md)、[Keras 实践](./keras/ReadMe.md)。
-- **精选教程与练习**：
-  - [《AI FOR EVERYONE》课程笔记](https://www.bilibili.com/video/BV1yC4y127uj/)
-  - [《机器学习实战：基于 Scikit-Learn、Keras 和 TensorFlow (第2版)》配套代码](https://github.com/feixiao/handson-ml2)
-  - [吴恩达机器学习课程精选课后题](https://github.com/feixiao/deeplearning_ai_books)
