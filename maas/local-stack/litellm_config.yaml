@@ -1,0 +1,41 @@
+model_list:
+  # 1. 本地主力模型：对接 macOS 宿主机 LM Studio / Splash 的 Qwen4-35B-A3B
+  - model_name: corp-chat
+    litellm_params:
+      model: openai/unsloth/qwen4-35b-a3b
+      api_base: os.environ/LOCAL_LMSTUDIO_BASE
+      api_key: local-dummy
+      rpm: 60
+      tpm: 200000
+
+  # 2. 本地轻量快速模型（可选：对接宿主机 mlx_lm.server，用于路由/摘要）
+  - model_name: corp-fast
+    litellm_params:
+      model: openai/mlx-community/Qwen2.5-3B-Instruct-4bit
+      api_base: os.environ/LOCAL_MLX_BASE
+      api_key: local-dummy
+      rpm: 120
+      tpm: 300000
+
+  # 3. 云端降级兜底（需在 .env 中填写 DEEPSEEK_API_KEY）
+  - model_name: corp-cloud-fallback
+    litellm_params:
+      model: deepseek/deepseek-chat
+      api_key: os.environ/DEEPSEEK_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 1
+  timeout: 120
+  # 本地主模型挂起、宕机或超限时自动切云端
+  fallbacks:
+    - corp-chat: ["corp-cloud-fallback"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  store_model_in_db: true
+
+litellm_settings:
+  drop_params: true
+  callbacks: ["prometheus"]
