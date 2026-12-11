@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CodeAudio · 用 <cosine> 存量化余弦系数,<band> 表噪声,JS 解码器重建波形
+  演示:存储一组频率分量系数,用 Web Audio API 合成旋律并实时可视化。
+  对应 Qwen-SVG 技术报告中的 "107 行代码重建 73,168 个音频样本" 案例。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#bgA)" rx="16"/>
+
+  <text x="400" y="48" text-anchor="middle" fill="#f8fafc" font-size="26" font-weight="bold" font-family="monospace">CodeAudio · 代码合成音频</text>
+  <text x="400" y="76" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="monospace">&lt;cosine&gt; 量化余弦系数 → JavaScript 解码器 → 波形</text>
+
+  <!-- 乐谱数据:量化余弦系数(bin → 半音频率,coeff → 振幅) -->
+  <g id="score" display="none">
+    <cosine at="0.00s" gainOffsetDb="0" bins="48:9"/>
+    <cosine at="0.50s" gainOffsetDb="0" bins="52:9"/>
+    <cosine at="1.00s" gainOffsetDb="0" bins="55:9"/>
+    <cosine at="1.50s" gainOffsetDb="0" bins="60:9"/>
+    <cosine at="2.00s" gainOffsetDb="-3" bins="55:7"/>
+    <cosine at="2.50s" gainOffsetDb="-3" bins="52:7"/>
+    <cosine at="3.00s" gainOffsetDb="0" bins="48:9"/>
+  </g>
+
+  <!-- 波形可视化区域 -->
+  <g id="viz" transform="translate(60,110)">
+    <rect width="680" height="220" fill="#020617" rx="8" opacity="0.6"/>
+    <g id="bars" transform="translate(340,110)">
+      <!-- 由 JS 动态生成 -->
+    </g>
+    <text x="340" y="200" text-anchor="middle" fill="#475569" font-size="11" font-family="monospace">实时波形 (Web Audio AnalyserNode)</text>
+  </g>
+
+  <!-- 播放按钮 -->
+  <g id="btn" cursor="pointer">
+    <rect x="300" y="360" width="200" height="52" rx="26" fill="url(#btnGrad)"/>
+    <text x="400" y="393" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="bold" font-family="monospace">▶ 播放 (Play)</text>
+  </g>
+
+  <text x="400" y="445" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">采样率 16kHz · 汉宁包络叠加合成 · 点击播放</text>
+
+  <script><![CDATA[
+    (function () {
+      var SR = 16000;          // 采样率,对应技术报告示例
+      var NOTE_LEN = 0.5;     // 每个音符时长(秒)
+      var TOTAL = 3.5;        // 总时长
+      var ctx = null;
+      var analyser = null;
+      var playing = false;
+
+      // 读取 <cosine> 乐谱数据,合成 AudioBuffer
+      function makeBuffer() {
+        var b = ctx.createBuffer(1, Math.ceil(SR * TOTAL), SR);
+        var d = b.getChannelData(0);
+        var els = document.querySelectorAll('#score cosine');
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          var at = parseFloat(el.getAttribute('at'));
+          var gain = Math.pow(10, parseFloat(el.getAttribute('gainOffsetDb')) / 20);
+          var pairs = el.getAttribute('bins').trim().split(/\s+/);
+          for (var j = 0; j < pairs.length; j++) {
+            var p = pairs[j].split(':');
+            var bin = parseInt(p[0], 10);
+            var coeff = parseInt(p[1], 10);
+            var freq = 16.35 * Math.pow(2, bin / 12);  // bin → 半音频率
+            var amp = (coeff / 9) * gain * 0.25;
+            var n0 = Math.floor(at * SR);
+            var n1 = Math.min(d.length, Math.floor((at + NOTE_LEN) * SR));
+            for (var n = n0; n < n1; n++) {
+              var local = (n - n0) / SR;
+              var env = 0.5 * (1 - Math.cos(2 * Math.PI * local / NOTE_LEN)); // 汉宁包络
+              d[n] += env * amp * Math.sin(2 * Math.PI * freq * (n / SR));
+            }
+          }
+        }
+        return b;
+      }
+
+      // 实时可视化
+      var barsG = document.getElementById('bars');
+      var NUM_BARS = 64;
+      var rectH = 180;
+      function initViz() {
+        barsG.innerHTML = '';
+        for (var i = 0; i < NUM_BARS; i++) {
+          var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          r.setAttribute('x', (i - NUM_BARS / 2) * 9);
+          r.setAttribute('width', 7);
+          r.setAttribute('fill', 'url(#barGrad)');
+          r.setAttribute('rx', 3);
+          barsG.appendChild(r);
+        }
+      }
+      function updateViz() {
+        if (!analyser) return;
+        var data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        var step = Math.floor(data.length / NUM_BARS);
+        for (var i = 0; i < NUM_BARS; i++) {
+          var v = data[i * step] / 255;
+          var h = Math.max(2, v * rectH);
+          var r = barsG.children[i];
+          r.setAttribute('height', h);
+          r.setAttribute('y', -h / 2);
+        }
+      }
+
+      function play() {
+        if (playing) return;
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        var buf = makeBuffer();
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(analyser);
+        src.start();
+        playing = true;
+        setTimeout(function () { playing = false; }, TOTAL * 1000);
+      }
+
+      var btn = document.getElementById('btn');
+      btn.addEventListener('click', play);
+      initViz();
+      // 动画循环
+      (function loop() {
+        updateViz();
+        requestAnimationFrame(loop);
+      })();
+    })();
+  ]]></script>
+</svg>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CodeImage · 用 <path> + <linearGradient> 画形状与光影
+  演示:路径勾勒轮廓、渐变表现花瓣/叶片的光影、<g> 按对象分组。
+  对应 Qwen-SVG 技术报告中的 "lilac & teacup" 案例的简化复现。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf2f8"/>
+      <stop offset="1" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <radialGradient id="petal" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="0.6" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#7e22ce"/>
+    </radialGradient>
+    <radialGradient id="petalInner" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset="1" stop-color="#c026d3"/>
+    </radialGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#86efac"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="600" height="600" fill="url(#sky)"/>
+
+  <!-- 茎与叶 -->
+  <g id="plant">
+    <path d="M 300 320 C 298 400 302 480 300 560" stroke="url(#stem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M 300 420 C 250 400 220 360 230 330 C 270 340 295 380 300 420 Z" fill="url(#leaf)" opacity="0.9"/>
+    <path d="M 300 470 C 350 450 380 410 370 380 C 330 390 305 430 300 470 Z" fill="url(#leaf)" opacity="0.9"/>
+  </g>
+
+  <!-- 花朵:五瓣,每瓣一个 <path>,径向渐变表现光影 -->
+  <g id="flower" transform="translate(300,250)">
+    <g id="petal-1" transform="rotate(0)">
+      <path d="M 0 -20 C 30 -60 30 -110 0 -130 C -30 -110 -30 -60 0 -20 Z" fill="url(#petal)"/>
+    </g>
+    <g id="petal-2" transform="rotate(72)">
+      <path d="M 0 -20 C 30 -60 30 -110 0 -130 C -30 -110 -30 -60 0 -20 Z" fill="url(#petal)"/>
+    </g>
+    <g id="petal-3" transform="rotate(144)">
+      <path d="M 0 -20 C 30 -60 30 -110 0 -130 C -30 -110 -30 -60 0 -20 Z" fill="url(#petal)"/>
+    </g>
+    <g id="petal-4" transform="rotate(216)">
+      <path d="M 0 -20 C 30 -60 30 -110 0 -130 C -30 -110 -30 -60 0 -20 Z" fill="url(#petal)"/>
+    </g>
+    <g id="petal-5" transform="rotate(288)">
+      <path d="M 0 -20 C 30 -60 30 -110 0 -130 C -30 -110 -30 -60 0 -20 Z" fill="url(#petal)"/>
+    </g>
+    <!-- 花心 -->
+    <circle r="26" fill="url(#petalInner)"/>
+    <circle r="12" fill="#fbbf24"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="300" y="50" text-anchor="middle" fill="#7e22ce" font-size="22" font-weight="bold" font-family="serif">CodeImage · 路径与渐变</text>
+  <text x="300" y="580" text-anchor="middle" fill="#a21caf" font-size="13" font-family="monospace">&lt;path&gt; 勾勒轮廓 · &lt;radialGradient&gt; 表现光影 · &lt;g&gt; 分组对象</text>
+</svg>

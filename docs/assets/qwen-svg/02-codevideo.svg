@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CodeVideo · 用 <animateTransform> 给静态场景添加运动与时序
+  演示:翅膀扇动(scale 变换)+ 整体漂移(translate 变换),
+  对应 Qwen-SVG 技术报告中的 "butterfly" 案例。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="skyV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="wingL" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#skyV)"/>
+
+  <!-- 草地 -->
+  <path d="M 0 340 Q 150 320 300 340 T 600 340 L 600 400 L 0 400 Z" fill="#86efac" opacity="0.6"/>
+  <path d="M 0 360 Q 200 340 400 360 T 600 355 L 600 400 L 0 400 Z" fill="#4ade80" opacity="0.5"/>
+
+  <!-- 蝴蝶整体:先平移到画面左侧,再缓慢漂移 -->
+  <g id="butterfly-drift">
+    <animateTransform attributeName="transform" type="translate"
+      values="-60 0; 60 -10; -60 0" dur="8s" repeatCount="indefinite"/>
+    <g id="butterfly" transform="translate(300,180)">
+      <!-- 左翼:绕身体轴扇动 -->
+      <g id="wing-left">
+        <animateTransform attributeName="transform" type="scale"
+          values="1 1; 0.3 1; 1 1" dur="0.4s" repeatCount="indefinite"/>
+        <path d="M 0 0 C -50 -40 -80 -20 -70 10 C -60 35 -25 30 0 5 Z" fill="url(#wingL)" stroke="#7e22ce" stroke-width="2"/>
+        <path d="M 0 5 C -45 25 -60 55 -35 65 C -15 70 -5 40 0 15 Z" fill="url(#wingL)" stroke="#7e22ce" stroke-width="2" opacity="0.85"/>
+      </g>
+      <!-- 右翼 -->
+      <g id="wing-right">
+        <animateTransform attributeName="transform" type="scale"
+          values="1 1; 0.3 1; 1 1" dur="0.4s" repeatCount="indefinite"/>
+        <path d="M 0 0 C 50 -40 80 -20 70 10 C 60 35 25 30 0 5 Z" fill="url(#wingR)" stroke="#7e22ce" stroke-width="2"/>
+        <path d="M 0 5 C 45 25 60 55 35 65 C 15 70 5 40 0 15 Z" fill="url(#wingR)" stroke="#7e22ce" stroke-width="2" opacity="0.85"/>
+      </g>
+      <!-- 身体 -->
+      <ellipse cx="0" cy="10" rx="6" ry="28" fill="#4c1d95"/>
+      <!-- 触角 -->
+      <path d="M -2 -15 C -8 -30 -12 -32 -14 -38" stroke="#4c1d95" stroke-width="2" fill="none"/>
+      <path d="M 2 -15 C 8 -30 12 -32 14 -38" stroke="#4c1d95" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 标题 -->
+  <text x="300" y="40" text-anchor="middle" fill="#0369a1" font-size="22" font-weight="bold" font-family="serif">CodeVideo · 定时变换动画</text>
+  <text x="300" y="385" text-anchor="middle" fill="#075985" font-size="13" font-family="monospace">&lt;animateTransform&gt; 控制翅膀扇动与漂移轨迹</text>
+</svg>
