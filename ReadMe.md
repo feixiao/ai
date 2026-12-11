@@ -31,6 +31,7 @@
 - **[HunyuanVideo 1.5 腾讯混元视频生成](./ComfyUI/hunyuan_video_1.5/README.md)**：针对 M4 Max 128GB 调优的原生 ComfyUI 节点链与 API 自动化调用测试。
 - **[Wan 2.2 ComfyUI Mac Studio 部署与测试](./ComfyUI/Wan2.2_ComfyUI_MacStudio_安装测试指南.md)**：Wan 2.2 14B GGUF 高低噪分段架构与统一内存防溢出配置。
 - **[Qwen-Image-2.1 高画质生图](./ComfyUI/qwen_image_2.1/README.md)**：阿里通义文生图/图生图原生架构，黄金档与顶配超精度档部署指南。
+- **[Qwen-SVG 代码即媒体指南](./docs/qwen-svg-guide.md)**：用纯 SVG 代码统一生成图像、视频、文字与音频的范式解读，附 4 个可运行复现案例。
 - **[Z-Image-Turbo GGUF 极速出图](./ComfyUI/Z-Image-Turbo_ComfyUI_GGUF_部署指南.md)**：超低步数出图与双流工作流设计。
 - **[Flux.1 on Apple Silicon 部署](./ComfyUI/FLUX_ComfyUI_Apple_Silicon_部署指南.md)**：Mac 平台 MPS 硬件加速下的 Flux.1 最佳实践。
 - **[ComfyUI 工作流合集与性能 Benchmark](./ComfyUI/工作流.md)**：含基准跑分脚本 `comfyui_benchmark.py`。
