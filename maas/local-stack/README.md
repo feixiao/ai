@@ -6,9 +6,23 @@
 
 ## 一、5 分钟启动
 
+### 0. 一键脚本（推荐）
+
+```bash
+cd maas/local-stack
+./start.sh    # 启动 LM Studio + 模型 + LiteLLM + Postgres
+./status.sh  # 查看运行状态与健康检查
+./stop.sh    # 一键停止所有服务
+```
+
+**重要安全提示**：
+- 首次启动前请确保 LM Studio 的 **Serve on Local Network** 已关闭（仅监听 `127.0.0.1:1234`），避免局域网未授权访问。
+- 对外输出 token 时，**始终使用 LiteLLM 网关地址**（`http://<你的 LAN IP>:4000/v1`），不要直接暴露 LM Studio 端口。
+- 生产环境请务必修改 `.env` 中的 `LITELLM_MASTER_KEY` 和 `LITELLM_SALT_KEY`。
+
 ### 1. 确保宿主机本地推理服务已开启
 三选一（默认按 LM Studio 端口 `1234` 配好）：
-- **LM Studio（推荐，本机已有 `unsloth/qwen4-35b-a3b`）**：打开 LM Studio → 加载 `unsloth/qwen4-35b-a3b` → 启动 Local Server（端口 `1234`，建议开启 **Serve on Local Network** 以允许 Docker 容器通过 `host.docker.internal:1234` 访问）。
+- **LM Studio（推荐，本机已有 `unsloth/qwen4-35b-a3b`）**：打开 LM Studio → 加载 `unsloth/qwen4-35b-a3b` → 启动 Local Server（端口 `1234`）。使用 **Docker Desktop** 时保持 **Serve on Local Network 关闭**（容器仍可通过 `host.docker.internal:1234` 访问宿主机回环，避免局域网绕过网关直连）；若使用 Colima 等纯桥接网络导致容器不通，再配合防火墙放通。
 - **Splash CLI**：`splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M`（端口 `8000`，将 `.env` 中 `LOCAL_LMSTUDIO_BASE` 改为 `http://host.docker.internal:8000/v1`）。
 - **MLX（可选轻量副模型）**：
   ```bash

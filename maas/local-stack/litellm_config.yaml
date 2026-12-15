@@ -1,8 +1,17 @@
 model_list:
   # 1. 本地主力模型：对接 macOS 宿主机 LM Studio / Splash 的 Qwen4-35B-A3B
+  - model_name: qwen4
+    litellm_params:
+      model: openai/mlx-community/qwen4-35b-a3b
+      api_base: os.environ/LOCAL_LMSTUDIO_BASE
+      api_key: local-dummy
+      rpm: 60
+      tpm: 200000
+
+  # 兼容旧配置：corp-chat 仍指向同一模型
   - model_name: corp-chat
     litellm_params:
-      model: openai/unsloth/qwen4-35b-a3b
+      model: openai/mlx-community/qwen4-35b-a3b
       api_base: os.environ/LOCAL_LMSTUDIO_BASE
       api_key: local-dummy
       rpm: 60
@@ -29,6 +38,7 @@ router_settings:
   timeout: 120
   # 本地主模型挂起、宕机或超限时自动切云端
   fallbacks:
+    - qwen4: ["corp-cloud-fallback"]
     - corp-chat: ["corp-cloud-fallback"]
 
 general_settings:

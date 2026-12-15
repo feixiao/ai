@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16
     container_name: maas-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-litellm}
@@ -16,7 +16,7 @@ services:
     restart: unless-stopped
 
   litellm:
-    image: ghcr.io/berriai/litellm:main-stable
+    image: docker.litellm.ai/berriai/litellm:latest
     container_name: maas-litellm
     ports:
       - "4000:4000"
