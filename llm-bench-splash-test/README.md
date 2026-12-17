@@ -96,3 +96,9 @@ Splash 的设计理念是 **"为模型构建引擎"** 而非 **"通用引擎跑�
 ### Q: Splash 在 LM Studio 里需要独立服务器吗？
 
 不需要。LM Studio Bionic 1.1.5+ 内置了 Splash 后端，在 Settings > Runtime 中下载后直接选择模型即可使用。
+
+---
+
+## 延伸阅读
+
+- [Mac Studio M4 Max 128GB Coding Agent 模型选型与升级指南](../docs/mac-studio-m4-max-128g-coding-agent-models.md)：128GB 内存上从 `Qwen4-35B-A3B` 升级至 `Qwen3.8-Flash-Next`、`MiniMax-M2.7`、`DeepSeek-V4/V4.1-Flash` 的实操启动参数与 Coding Agent 接入配置。

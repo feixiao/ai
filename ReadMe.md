@@ -65,6 +65,7 @@
 ### 4. 高性能端侧与本地推理引擎 (Local LLM & Native Inference)
 
 在 128GB 内存上实现极速纯端侧模型吞吐与调度：
+- **[Mac Studio M4 Max 128GB Coding Agent 模型选型与升级指南](./docs/mac-studio-m4-max-128g-coding-agent-models.md)**：从 `Qwen4-35B-A3B` 升级到 `Qwen3.8-Flash-Next`（Splash）、`MiniMax-M2.7`（oMLX/llama.cpp）与 `DeepSeek-V4/V4.1-Flash`（ds4/Sushi）的量化参数、`sysctl` 显存调优及 `omp`/`OpenCode`/`Claude Code` 接入配置。
 - **[LM Studio Splash & DFlash2 排障指南](./LMStudio/DFlash2_Speculative_Decoding_指南.md)**：Apple Silicon Splash 引擎与 DFlash2 推测解码配对规则、`No compatible DFlash draft models are indexed` 定位修复、Hugging Face Xet 下载卡顿处理与模型分片校验（另见 [LM Studio 远程访问指南](./LMStudio/ReadMe.md) 与 [Splash 性能评测](./llm-bench-splash-test/README.md)）。
 - **[ds4 (DwarfStar)](./ds4/README.md)**：antirez 开源的高性能原生 C 推理引擎与 Coding Agent，支持 DeepSeek V4 Flash/PRO、GLM 5.2 等长上下文模型。
 - **[h3 (MiniMax-H3)](./h3/README.md)**：antirez 开源的原生 C/Metal 音视频 DiT 推理引擎，专为 Mac 统一内存优化。
