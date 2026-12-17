@@ -170,7 +170,7 @@ grep -rn 'CLAUDE_PLUGIN_ROOT' ~/.codebuddy/skills
 2. 没登记过的手动放：`~/.codebuddy/skills/<name>/SKILL.md`。
 
 ### 5.6 装的 Skill 太多，感觉模型注意力被稀释
-用 `skillOverrides` 按角色裁剪，详见 [`RECOMMENDED_SKILLS.md` § 4.3](./RECOMMENDED_SKILLS.md)。示例：
+用 `skillOverrides` 按角色裁剪，详见 [`../RECOMMENDED_SKILLS.md`](../RECOMMENDED_SKILLS.md)。示例：
 
 ```json
 {
@@ -188,6 +188,7 @@ grep -rn 'CLAUDE_PLUGIN_ROOT' ~/.codebuddy/skills
 
 ## 6. 配套文档
 
-- [CodeBuddy 高质量 Skill 选型与安装指南](./RECOMMENDED_SKILLS.md)——全栈工程师 / 产品经理 / 个人投资者三类角色的技能矩阵、调用范例与启停治理。
-- [CodeBuddy 高质量 Agent 专家角色选型与实战指南](./RECOMMENDED_AGENTS.md)——18 个专家角色的职能说明、部署姿势、唤醒方式与端到端实战范式。
+- [通用精选 Skill 选型与安装指南](../RECOMMENDED_SKILLS.md)——全栈工程师 / 产品经理 / 个人投资者三类角色的技能矩阵与多 CLI 适配。
+- [通用精选 Agent 专家角色选型与同步指南](../RECOMMENDED_AGENTS.md)——专家角色职能说明、CodeBuddy ASCII `name` 差异与端到端实战范式。
+
 - [Claude Code 版原始指南](../ClaudeCode/)——本目录内容的来源与上游参考。

@@ -51,8 +51,8 @@
 3. **强大的工具执行沙箱与内省**：
    - 原生支持 `read`, `edit`, `write`, `grep`, `glob`, `lsp`, `task` (并发子 Agent), `browser`, `todo`, `web_search`；
    - 支持 `tools.approvalMode: yolo` 全自动无阻塞执行，或 `write` 仅敏感修改确认。
-4. **统一技能（Skills）与规则（Rules）生态**：
-   - 原生扫描 `.omp`、`.claude`、`.gemini`、`.codex` 多源配置目录，实现各生态技能库的零成本复用。
+4. **整机单源 Skills 与 Agents 共享**：
+   - `omp` 仅扫描项目级 `.claude/.codex` 目录，**不读取**其他工具的全局主目录；推荐在 `config.yml` 中用 `skills.customDirectories` 直接挂载本机唯一真源 `~/.config/magpie/library/skills`，并将 `~/.omp/agent/agents` 软链到 `~/.agents/agents`（配合 [`../sync-shared.py`](../sync-shared.py) 一键同步 Codex）。
 
 ---
 
@@ -60,13 +60,13 @@
 
 ```text
 omp/
-├── models.yml              # 核心模型网关与 Provider 定义 (Magpie/LM Studio/Ollama)
-├── config.yml              # Agent 行为偏好、角色路由、思考深度及审批策略
+├── models.yml              # 核心模型网关与 Provider 定义 (Magpie 统一网关)
+├── config.yml              # 模型分档 (modelRoles / modelPresets / fallbackChains) 与统一 Skills 挂载
 ├── install.sh              # 一键环境检查、后端探测与配置部署脚本 (支持 -g / -p)
-├── RECOMMENDED_SKILLS.md   # 适配 omp 运行时的高价值 Skill 推荐与分类
-├── RECOMMENDED_AGENTS.md   # 核心专家角色配置 (Architect, Reviewer, Sonic 等)
 └── ReadMe.md               # 本指南文档
 ```
+
+> 精选技能与专家角色清单已统一收口至 [`../RECOMMENDED_SKILLS.md`](../RECOMMENDED_SKILLS.md) 与 [`../RECOMMENDED_AGENTS.md`](../RECOMMENDED_AGENTS.md)。
 
 ---
 
@@ -217,4 +217,4 @@ omp bench               # 对当前模型进行吞吐与延迟基准评测
 | **角色路由** | 支持 `default`, `smol`, `slow`, `plan` | 运行时单一模型 | 全局调度 | 单一模型 |
 | **工具箱** | 内置 AST, LSP, PTY, Sub-agents | 基础 Tools + Extensions | MCP 原生 | Bash, Edit, Grep |
 | **配置目录** | `~/.omp/agent/` | `~/.pi/agent/` | `~/.gemini/` | `~/.claude/` |
-| **生态兼容** | **全兼容**（自动读取 `.claude`, `.gemini`, `.codex`） | 独立扩展 | Google 生态 | 官方专属 |
+| **生态兼容** | 通过 `skills.customDirectories` + `~/.omp/agent/agents` 软链共享单源 | 独立扩展 | Google 生态 | 官方专属 |

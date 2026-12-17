@@ -52,13 +52,15 @@
 
 涵盖主流 AI 辅助编程命令行、Agent 技能（Skills）一键迁移与配置集成：
 
-- **[Pi Agent (`pi` / `pi-coding-agent`)](./PiAgent/ReadMe.md)**：极简灵活的 Coding Agent 架构，支持多 Provider、反向代理/中转网关及 Google Gemini Pro 深度集成。
-- **[Claude Code 本地强化指南](./ClaudeCode/ReadMe.md)**：Anthropic 官方 CLI 架构、LM Studio / 本地大模型桥接脚本与 Session 跨端同步。
-- **[OpenCode CLI 指南](./OpenCode/ReadMe.md)**：开源终极 Coding Agent，一键部署并无缝对接本地大模型。
-- **[CodeBuddy Skills & Agents 体系](./CodeBuddy/ReadMe.md)**：腾讯 CodeBuddy CLI 的技能系统对齐与角色配置一键部署。
-- **[Google Antigravity (`agy`) 实践](./Antigravity/ReadMe.md)**：对齐 Gemini 体系的前沿 Coding CLI 与 Agent 运行环境。
+- **[Coding Agent CLI 统一配置与单源生态总览](./coding-agents/README.md)**：整机单源 Skills/Agents 同步脚本（`sync-shared.py`）与唯一共享清单（[Skills](./coding-agents/RECOMMENDED_SKILLS.md) · [Agents](./coding-agents/RECOMMENDED_AGENTS.md)）。
+  - **[omp (oh-my-pi)](./coding-agents/omp/ReadMe.md)**：Bun + Rust 加速，多角色模型分档 (`smol`/`default`/`slow`/`plan`)、`modelPresets` 与 Magpie 网关配置。
+  - **[Claude Code](./coding-agents/ClaudeCode/ReadMe.md)**：Anthropic 官方 CLI 架构、LM Studio 本地桥接脚本与 Session 跨端同步。
+  - **[OpenCode](./coding-agents/OpenCode/ReadMe.md)**：开源 Coding Agent，一键部署本地大模型与远程穿透。
+  - **[Pi Agent (`pi`)](./coding-agents/PiAgent/ReadMe.md)**：极简多 Provider 架构，支持反向代理/中转网关与 Google Gemini Pro 集成。
+  - **[CodeBuddy](./coding-agents/CodeBuddy/ReadMe.md)**：腾讯 CodeBuddy CLI 的技能系统对齐与角色配置一键部署。
+  - **[Google Antigravity (`agy`)](./coding-agents/Antigravity/ReadMe.md)**：对齐 Gemini 体系的前沿 Coding CLI 与 Agent 运行环境。
 - **[Google Gemini 生态实战矩阵](./Gemini/README.md)**：覆盖百万 Token 超长上下文、Deep Research、NotebookLM Pro、Jules 代码 Agent 与 Veo 视频生成。
-- **[omp (oh-my-pi) 全面配置指南](./omp/ReadMe.md)**：Bun 原生驱动 + Rust 加速的下一代 Coding Agent，支持多角色分级路由 (`default`/`smol`/`slow`/`plan`)、并发子 Agent 与本地 Magpie/LM Studio 网关无缝对接。
+
 
 ---
 

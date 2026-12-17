@@ -1,0 +1,71 @@
+setupVersion: 3
+dev:
+  autoqaConsent: granted
+update:
+  auto: true
+
+defaultThinkingLevel: auto
+
+# 模型分档（按任务角色路由，统一调度自本地 Magpie 网关）
+modelRoles:
+  smol: magpie/opencode-zen-free/deepseek-v4.1-flash-free:low
+  default: magpie/group/smart-split
+  slow: magpie/agy-cli/claude-opus-5-5:high
+  plan: "@slow"
+  commit: "@smol"
+  tiny: "@smol"
+  vision: magpie/agy-cli/gemini-4-neon
+  image: magpie/codex/gpt-image-2
+
+# 模型切换器轮换顺序
+cycleOrder:
+  - smol
+  - default
+  - slow
+
+modelRoleStorage: global
+
+# 多套预设分档（/modelpreset switch <name> 或 omp --preset <name>）
+modelPresets:
+  balanced:
+    defaultThinkingLevel: auto
+    modelRoles:
+      default: magpie/group/smart-split
+      smol: magpie/opencode-zen-free/deepseek-v4.1-flash-free:low
+      slow: magpie/agy-cli/claude-opus-5-5:high
+      plan: "@slow"
+  deep:
+    defaultThinkingLevel: high
+    modelRoles:
+      default: magpie/agy-cli/claude-opus-5-5:high
+      smol: magpie/agy-cli/claude-sonnet-5-5:low
+      slow: magpie/agy-cli/gemini-4-carbon:high
+      plan: magpie/codex/gpt-6-luna:xhigh
+  cheap:
+    defaultThinkingLevel: low
+    modelRoles:
+      default: magpie/lmstudio/mlx-community/qwen4-35b-a3b:low
+      smol: magpie/opencode-zen-free/deepseek-v4.1-flash-free:low
+      slow: magpie/codex/gpt-6-luna:medium
+      plan: "@slow"
+
+# 请求失败自动回退链
+retry:
+  modelFallback: true
+  fallbackOn: any
+  fallbackChains:
+    default:
+      - magpie/agy-cli/claude-sonnet-5-5
+      - magpie/codex/gpt-6-luna
+    slow:
+      - magpie/agy-cli/gemini-4-carbon
+      - magpie/codex/gpt-6-luna
+    smol:
+      - magpie/lmstudio/mlx-community/qwen4-35b-a3b
+      - magpie/codex/gpt-6-luna
+
+# 统一挂载本机单源 Skills（~/.config/magpie/library/skills）
+skills:
+  customDirectories:
+    - ~/.config/magpie/library/skills
+  enableAgentsUser: false

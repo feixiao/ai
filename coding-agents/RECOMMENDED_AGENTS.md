@@ -1,10 +1,23 @@
-# Claude Code 高质量 Agent 专家角色选型与实战指南（全栈工程师、产品经理与个人投资者篇）
+# Coding Agent 通用精选 Agent 专家角色与单源同步指南（Claude / Codex / omp / CodeBuddy / Antigravity）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Category: Claude Code Agents](https://img.shields.io/badge/Category-Claude_Code_Agents-blue.svg)](https://github.com/anthropics/claude-code)
+[![Category: Coding Agents](https://img.shields.io/badge/Category-Coding_Agents-blue.svg)](https://github.com/anthropics/claude-code)
 [![Source: agency-agents-zh](https://img.shields.io/badge/Source-agency--agents--zh-orange.svg)](https://github.com/jnMetaCode/agency-agents-zh)
 
-本文档针对**全栈工程师**、**产品经理 (PM)** 与**个人投资者**的三重复合工作流，基于权威开源角色库 [**agency-agents-zh**](https://github.com/jnMetaCode/agency-agents-zh)（上游来自 [Agency Enterprise / agency-agents](https://github.com/agency-enterprise/agency-agents)），从第一性原理出发，梳理高价值的即插即用 AI 专家角色选型、防上下文污染工程实践及端到端实战调用范式。
+本文档是 `coding-agents/` 目录下**唯一一份专家角色指南**，基于 [**agency-agents-zh**](https://github.com/jnMetaCode/agency-agents-zh) 梳理全栈工程师、产品经理 (PM) 与个人投资者的核心角色选型、防上下文污染实践以及多 CLI 单源同步方案。
+
+## 0. 整机单源架构与多 CLI 差异
+
+**整机只需维护一份 `~/.agents/agents/*.md` 源码**（frontmatter 保持通用的 `name` / `description`，不写死单一 CLI 专属 `tools` / `model`）：
+
+| CLI | 全局 Agents 路径 | 格式要求与接入方式 | 特殊注意事项 |
+| :--- | :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/agents/*.md` | 软链指向 `~/.agents/agents` | 原生支持中文 `name` 与 YAML frontmatter |
+| **omp** | `~/.omp/agent/agents/*.md` | 软链指向 `~/.agents/agents`（omp 跳过 `.claude/agents` 与 `.codex/agents`） | 多余字段自动忽略；内置角色为 `scout` (`@smol`)、`reviewer` (`@slow`)、`security-reviewer` (`@slow`)、`sonic` (`@smol`)、`task` (`@default`)，模型分档统一写在 `~/.omp/agent/config.yml` 的 `modelRoles` / `task.agentModelOverrides` |
+| **Codex** | `~/.codex/agents/*.toml` | 运行 `python3 coding-agents/sync-shared.py --prune` 从 `.md` 单向生成 `.toml` | 强制 TOML 格式（`name` / `description` / `developer_instructions`），不要手改生成物 |
+| **CodeBuddy** | `~/.codebuddy/agents/*.md` | 运行 `./CodeBuddy/install.sh` 转换 | 要求 `name` 为小写 ASCII + 连字符，且不使用 Claude `opus/sonnet/haiku` 别名 |
+| **Antigravity (`agy`)** | `~/.gemini/agents/` | 运行 `./Antigravity/install.sh` 转换 | 依托 Gemini 1M+ 长上下文，适合全库审计类角色 |
+
 
 ---
 

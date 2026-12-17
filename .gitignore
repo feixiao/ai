@@ -1,7 +1,8 @@
 .idea
 .DS_Store
 crewai/hello_crew/report.md
-OpenCode/.remote.env
+coding-agents/OpenCode/.remote.env
+
 __pycache__/
 *.pyc
 .venv/

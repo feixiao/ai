@@ -15,12 +15,9 @@ This repository is a hands-on AI engineering knowledge base and practice playgro
 - `ollama/`: Local inference setups and Ollama/ModelScope model guides.
 - `LMStudio/`: Remote connection guides, Tailscale/WireGuard peer-to-peer setup, headless access patterns, and Splash/DFlash2 speculative decoding troubleshooting (`DFlash2_Speculative_Decoding_指南.md`) for LM Studio.
 - `llm-bench-splash-test/`: Apple Silicon Splash vs `llama.cpp` inference benchmarks, DFlash2 draft model pairing guides, and quick diagnostic checklists.
-- `CodeBuddy/`: Skills and Agents migration, deployment scripts, and guides for Tencent CodeBuddy CLI.
-- `Antigravity/`: Skills and Agents migration, deployment scripts (`install.sh`), and CLI best practices for Google Antigravity (`agy` / Gemini).
+- `coding-agents/`: Unified hub for Coding Agent CLIs (`omp/`, `ClaudeCode/`, `OpenCode/`, `PiAgent/`, `CodeBuddy/`, `Antigravity/`), single shared `RECOMMENDED_SKILLS.md` & `RECOMMENDED_AGENTS.md`, and machine-wide Skills/Agents sync script (`sync-shared.py`).
 - `Gemini/`: Deep dive guides and practical toolkits for Google Gemini ecosystem (1M+ context window, Deep Research, NotebookLM Pro, Jules code agent, Gemini Spark, Google Flow/Veo video, and 5TB cloud AI asset hub).
-- `OpenCode/`: Configuration patterns, deployment scripts (`install.sh`), and LM Studio local model integration for OpenCode CLI.
-- `PiAgent/`: Configuration patterns, deployment scripts (`install.sh`), Google Gemini Pro integration, and reverse proxy/gateway setups for Pi Agent (`pi` / `pi-coding-agent`).
-- `omp/`: Configuration patterns, deployment scripts (`install.sh`), multi-model roles, and local gateway integration for omp (oh-my-pi) Coding Agent CLI.
+
 - `docs/`: Architecture guides and reference documentation, including OpenMotion quickstart (`openmotion-quickstart.md`) and Video as Code landscape comparison (`video-as-code-comparison.md`).
 
 ## Environment & Common Commands

@@ -1,9 +1,25 @@
-# Claude Code 高质量 Skill 选型与安装指南（全栈工程师、产品经理与个人投资者篇）
+# Coding Agent 通用精选 Skill 选型与单源管理指南（Claude / Codex / omp / Pi / CodeBuddy / Antigravity）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Category: Claude Code Skills](https://img.shields.io/badge/Category-Claude_Code_Skills-blue.svg)](https://github.com/anthropics/claude-code)
+[![Category: Agent Skills](https://img.shields.io/badge/Category-Agent_Skills-blue.svg)](https://agentskills.io)
 
-本文档针对**全栈工程师**、**产品经理 (PM)** 与**个人投资者**的三重复合工作流，从实际生产力与第一性原理出发，梳理最适合安装与配置的高质量 Skill / Plugin 工具链，并标注官方权威来源（Primary Sources）、核心应用场景与一键安装指令。
+本文档是 `coding-agents/` 目录下**唯一一份精选 Skill 指南**，面向全栈工程师、产品经理 (PM) 与个人投资者三重复合工作流，并统一覆盖 Claude Code、Codex、omp、Pi Agent、CodeBuddy 与 Antigravity 的目录与调用差异。
+
+## 0. 整机单源共享与多 CLI 差异
+
+所有主流 CLI 均遵循 `<skill-name>/SKILL.md` 规范，**整机只需维护一份真实源**（如 `~/.config/magpie/library/skills/`）：
+
+| CLI | 全局技能加载路径 | 接入单源的方式 | 显式调用方式 |
+| :--- | :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/skills/` | 每项软链指向真源 | `/<name>` 或 `/<plugin>:<name>` |
+| **Codex** | `~/.codex/skills/` | 每项软链指向真源 | `$<name>` / 自动触发 |
+| **omp** | `~/.omp/agent/skills/` + `skills.customDirectories` | 在 `~/.omp/agent/config.yml` 配置 `skills.customDirectories: ["~/.config/magpie/library/skills"]` 且设 `enableAgentsUser: false`（omp **不读** `~/.claude/skills` / `~/.codex/skills`） | `/skill:<name>` 或 `skill://<name>` |
+| **Pi Agent** | `~/.pi/agent/skills/`（及 `~/.agents/skills/`） | 复用 `~/.agents/skills/`，或 `./PiAgent/install.sh -s --profile <minimal\|eng\|pm\|invest>` | `/skill:<name>`（支持 `/reload` 热重载） |
+| **CodeBuddy** | `~/.codebuddy/skills/` | `./CodeBuddy/install.sh`（自动把 `${CLAUDE_SKILL_DIR}` 改写为 `${CODEBUDDY_SKILL_DIR}`） | `/skills` 查看，`skillOverrides` 裁剪 |
+| **Antigravity (`agy`)** | `~/.gemini/skills/` | `./Antigravity/install.sh` | 自动触发 / 技能指令 |
+
+运行 [`sync-shared.py`](./sync-shared.py) 可一键校验 `~/.config/magpie/library/skills/` 技能完整性并同步 Agents。
+
 
 ---
 

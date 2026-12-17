@@ -48,7 +48,7 @@ which claude
 
 ```bash
 # 进入 ClaudeCode 目录
-cd /Users/frank/wk/github/ai/ClaudeCode
+cd /Users/frank/wk/github/ai/coding-agents/ClaudeCode
 
 # 赋予执行权限
 chmod +x claude-lm.sh sync_sessions.sh
@@ -243,7 +243,7 @@ export CLAUDE_CODE_COLD_COMPACT=1
 
 针对全栈工程师与个人投资者的特定工作流，本项目整理了权威来源、第一性原理推导及一键安装命令集：
 
-- 完整指南文档：[Claude Code 高质量 Skill 选型指南（全栈工程师与个人投资者）](./RECOMMENDED_SKILLS.md)
+- 完整指南文档：[Coding Agent 通用精选 Skill 选型指南（全栈 / PM / 投资者）](../RECOMMENDED_SKILLS.md)
 - 包含工具：`document-skills` (Excel/PDF/Word/PPT)、`mattpocock-skills` (投资论点严苛质询与领域建模)、`ui-ux-pro-max` (顶级前端设计规范)、`superpowers` (工程方法论全家桶)、`mcp-builder` (行情与数据接入)、`planning-with-files` (持久化长期规划)。
 
 ---
@@ -252,7 +252,8 @@ export CLAUDE_CODE_COLD_COMPACT=1
 
 针对复杂工程研发、架构设计、安全审计及商业投资分析，本项目基于开源社区的高质量专家角色库 [**agency-agents-zh**](https://github.com/jnMetaCode/agency-agents-zh)（包含 277 个结构化专家角色与 64 个中国生态原创角色），整理了严谨的选型与实战指南：
 
-- 完整指南文档：[Claude Code 高质量 Agent 专家角色选型与实战指南（全栈工程师与个人投资者篇）](./RECOMMENDED_AGENTS.md)
+- 完整指南文档：[Coding Agent 通用精选 Agent 专家角色指南（全栈 / PM / 投资者）](../RECOMMENDED_AGENTS.md)
+
 - 核心内容概览：
   - **角色能力第一性原理**：全栈工程师 vs 个人投资者双重工作流的核心能力与思维模型推导。
   - **反模式警示**：为什么严禁全量安装（防规则稀释 Rule Dilution、本地大模型显存防爆）。

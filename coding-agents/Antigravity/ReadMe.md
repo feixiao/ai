@@ -152,7 +152,8 @@ Antigravity 原生支持 MCP 协议。我们推荐在 `~/.gemini/settings.json` 
 ```text
 Antigravity/
 ├── install.sh              # 一键抽取、转换与部署脚本
-├── ReadMe.md               # 本指南：agy 架构、对比矩阵与 MCP 配置
-├── RECOMMENDED_SKILLS.md   # 适配 Gemini 超长上下文的精选技能清单
-└── RECOMMENDED_AGENTS.md   # 适配 agy 体系的精选角色专家矩阵
+└── ReadMe.md               # 本指南：agy 架构、对比矩阵与 MCP 配置
 ```
+
+> 共享精选清单已统一收口至 [`../RECOMMENDED_SKILLS.md`](../RECOMMENDED_SKILLS.md) 与 [`../RECOMMENDED_AGENTS.md`](../RECOMMENDED_AGENTS.md)。
+

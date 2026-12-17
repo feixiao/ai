@@ -13,12 +13,9 @@ This repository is a hands-on AI engineering knowledge base and practice playgro
 - `helloagent/`: Minimal agent and function calling examples using `hello-agents`.
 - `ComfyUI/` & `media/`: Generative AI workflows (Wan2.2, Flux, Z-Image-Turbo, SadTalker, TTS), JSON workflow definitions, benchmark scripts, and Apple Silicon / Mac Studio deployment guides.
 - `ollama/`: Local inference setups and Ollama/ModelScope model guides.
-- `ClaudeCode/`: Configuration patterns and environment settings for connecting Claude Code with local models (LM Studio / Ollama).
-- `CodeBuddy/`: Skills and Agents migration, deployment scripts, and guides for Tencent CodeBuddy CLI.
-- `Antigravity/`: Skills and Agents migration, deployment scripts (`install.sh`), and CLI best practices for Google Antigravity (`agy` / Gemini).
+- `coding-agents/`: Unified hub for Coding Agent CLIs (`omp/`, `ClaudeCode/`, `OpenCode/`, `PiAgent/`, `CodeBuddy/`, `Antigravity/`), single shared `RECOMMENDED_SKILLS.md` & `RECOMMENDED_AGENTS.md`, and machine-wide Skills/Agents sync script (`sync-shared.py`).
 - `Gemini/`: Deep dive guides and practical toolkits for Google Gemini ecosystem (1M+ context window, Deep Research, NotebookLM Pro, Jules code agent, Gemini Spark, Google Flow/Veo video, and 5TB cloud AI asset hub).
-- `OpenCode/`: Configuration patterns, deployment scripts (`install.sh`), and LM Studio local model integration for OpenCode CLI.
-- `PiAgent/`: Configuration patterns, deployment scripts (`install.sh`), Skills selection and migration (`RECOMMENDED_SKILLS.md`), Google Gemini Pro integration, and reverse proxy/gateway setups for Pi Agent (`pi` / `pi-coding-agent`).
+
 
 ## Environment & Common Commands
 

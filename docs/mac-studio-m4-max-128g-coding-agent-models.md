@@ -227,7 +227,7 @@ splash pi         # Pi Agent
 
 ### 3.3 接入 `omp`（`~/.omp/agent/models.yml` + `config.yml`）
 
-结合本仓库 [`omp/ReadMe.md`](../omp/ReadMe.md) 的多角色路由体系，最推荐**本地 + 云端混合分工**，避免在 128GB 内存里强行常驻两个 80GB+ 模型导致 OOM：
+结合本仓库 [`coding-agents/omp/ReadMe.md`](../coding-agents/omp/ReadMe.md) 的多角色路由体系，最推荐**本地 + 云端混合分工**，避免在 128GB 内存里强行常驻两个 80GB+ 模型导致 OOM：
 
 - `default` / `smol`：跑本地 **Splash**（`Qwen3.8-Flash-Next` 或 `Qwen4-35B-A3B`），负责日常编码、仓库检索（`scout`）、高频小修改，零 API 成本且 100–250+ tok/s。
 - `slow` / `plan`：保留云端旗舰（如 Claude / GPT / Gemini）或按需切本地重型模型（MiniMax-M2.7 / DeepSeek V4.1），专门处理架构拆解与疑难 Bug。
@@ -303,5 +303,5 @@ claude "$@"
 
 - 本仓库 Splash 性能实测与排障：[`llm-bench-splash-test/ANALYSIS.md`](../llm-bench-splash-test/ANALYSIS.md) · [`LMStudio/DFlash2_Speculative_Decoding_指南.md`](../LMStudio/DFlash2_Speculative_Decoding_指南.md)
 - 本仓库 DeepSeek V4 Flash (`ds4`) 完整部署：[`ds4/README.md`](../ds4/README.md)
-- 本仓库 Coding Agent 配置：[`omp/ReadMe.md`](../omp/ReadMe.md) · [`OpenCode/ReadMe.md`](../OpenCode/ReadMe.md) · [`ClaudeCode/ReadMe.md`](../ClaudeCode/ReadMe.md)
+- 本仓库 Coding Agent 配置：[`coding-agents/`](../coding-agents/README.md)（[`omp`](../coding-agents/omp/ReadMe.md) · [`OpenCode`](../coding-agents/OpenCode/ReadMe.md) · [`ClaudeCode`](../coding-agents/ClaudeCode/ReadMe.md)）
 - 上游项目：[incoai/splash](https://github.com/incoai/splash) · [Vardaan97/Qwen3.8-Flash-Next-Splash-GGUF](https://huggingface.co/Vardaan97/Qwen3.8-Flash-Next-Splash-GGUF) · [antirez/ds4](https://github.com/antirez/ds4) · [beamivalice/sushi](https://github.com/beamivalice/sushi)
