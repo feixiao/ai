@@ -1,0 +1,105 @@
+diff --git a/__init__.py b/__init__.py
+index 90fd0ce..334eb9f 100644
+--- a/__init__.py
++++ b/__init__.py
+@@ -1,5 +1,10 @@
+ """Run the 3D Arena FLiTo 1-step splat pipeline from a ComfyUI image."""
+ 
++import os
++
++# Unimplemented MPS ops fall back to CPU. Must be set before the first such op.
++os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
++
+ from pathlib import Path
+ from tempfile import NamedTemporaryFile
+ 
+@@ -77,18 +82,22 @@ def reconstruct(image, mask, remove_background, seed, *, sdf=False):
+             raise ValueError("Connect one mask with the same dimensions as the image.")
+         mask = None
+ 
+-    rgb = (image[0].detach().cpu().clamp(0, 1) * 255).round().byte().numpy()
++    # ComfyUI on Apple Silicon can hand the node fp16/bf16 intermediates.
++    # NumPy has no bfloat16, so convert to float32 before the byte image.
++    frame = image[0].detach().float().cpu().clamp(0, 1)
++    rgb = (frame * 255).round().byte().numpy()
+     rgba = Image.fromarray(rgb).convert("RGBA")
+     if mask is not None:
+-        alpha = ((1 - mask[0].detach().cpu().clamp(0, 1)) * 255).round().byte().numpy()
++        alpha = ((1 - mask[0].detach().float().cpu().clamp(0, 1)) * 255).round().byte().numpy()
+         rgba.putalpha(Image.fromarray(alpha))
+     conditioned = prepare_rgba(rgba, remove_background)
+     device = model_management.get_torch_device()
+-    if device.type != "cuda":
+-        raise RuntimeError("This FLiTo node requires an NVIDIA CUDA device.")
+-    with torch.cuda.device(device):
+-        if not torch.cuda.is_bf16_supported():
+-            raise RuntimeError("FLiTo requires a CUDA GPU with BF16 support.")
++    if device.type == "cuda":
++        with torch.cuda.device(device):
++            if not torch.cuda.is_bf16_supported():
++                raise RuntimeError("FLiTo requires a CUDA GPU with BF16 support.")
++    elif device.type != "mps":
++        raise RuntimeError(f"FLiTo requires an NVIDIA CUDA GPU or Apple MPS, got {device.type}.")
+     # FLiTo weights live outside ComfyUI's model registry.
+     model_management.free_memory(10 * 1024**3, device)
+     model = FLiTo(device)
+diff --git a/flito.py b/flito.py
+index 7665b3a..b8b1c57 100644
+--- a/flito.py
++++ b/flito.py
+@@ -237,7 +237,7 @@ def gaussians(w, latent, xyz):
+         ),
+         dim=1,
+     )
+-    return values.cpu().numpy()
++    return values.float().cpu().numpy()
+ 
+ 
+ class FLiTo:
+diff --git a/sdf.py b/sdf.py
+index e7af7e0..e30c091 100644
+--- a/sdf.py
++++ b/sdf.py
+@@ -99,7 +99,13 @@ def unique_rows(rows, return_counts=False):
+     key = rows[:, 0].long()
+     for column in range(1, rows.shape[1]):
+         key = key * base + rows[:, column]
+-    result = torch.unique(key, sorted=True, return_inverse=True, return_counts=return_counts)
++    # PyTorch MPS torch.unique silently truncates int64 keys to int32.
++    if key.device.type == "mps" and base ** rows.shape[1] >= 2**31:
++        result = tuple(t.to(rows.device) for t in torch.unique(
++            key.cpu(), sorted=True, return_inverse=True, return_counts=return_counts
++        ))
++    else:
++        result = torch.unique(key, sorted=True, return_inverse=True, return_counts=return_counts)
+     rest = result[0]
+     digits = []
+     for _ in range(rows.shape[1]):
+@@ -175,7 +181,14 @@ def extract_mesh(coords, features):
+         voxelgrid_colors=vertex_grid[:, 4:], training=False,
+     )
+     if not len(v) or not len(f) or not torch.isfinite(v).all():
+-        raise ValueError("Apple SDF produced no valid mesh. Try a different image or seed.")
++        finite = bool(len(v) and torch.isfinite(v).all())
++        sdf = features[:, :8]
++        raise ValueError(
++            "Apple SDF produced no valid mesh. "
++            f"verts={tuple(v.shape)} faces={tuple(f.shape)} finite={finite} "
++            f"feat_finite={bool(torch.isfinite(features).all())} "
++            f"sdf=[{float(sdf.min()):.4f},{float(sdf.max()):.4f}]"
++        )
+     return v.float().cpu().numpy(), f.long().cpu().numpy()
+ 
+ 
+@@ -202,7 +215,10 @@ def decode_sdf(points, latent, xyz):
+     del state
+     coords, features = mesh_features(weights, latent, xyz)
+     del weights
+-    torch.cuda.empty_cache()
++    if latent.device.type == "cuda":
++        torch.cuda.empty_cache()
++    elif latent.device.type == "mps":
++        torch.mps.empty_cache()
+     vertices, faces = extract_mesh(coords, features)
+     del coords, features
+     colors = bake_rgb(vertices, points)

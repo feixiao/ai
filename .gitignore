@@ -2,6 +2,8 @@
 .DS_Store
 crewai/hello_crew/report.md
 coding-agents/OpenCode/.remote.env
+OpenCode/.remote.env
+ml-flito/
 
 __pycache__/
 *.pyc

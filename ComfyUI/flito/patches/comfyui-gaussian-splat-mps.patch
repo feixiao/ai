@@ -1,0 +1,18 @@
+diff --git a/comfy_extras/nodes_gaussian_splat.py b/comfy_extras/nodes_gaussian_splat.py
+index 01d5a501f..7137e4c39 100644
+--- a/comfy_extras/nodes_gaussian_splat.py
++++ b/comfy_extras/nodes_gaussian_splat.py
+@@ -1164,7 +1164,12 @@ def _connected_components_gpu(faces, nv):
+     # Returns per-vertex component labels (min node id, not densified).
+     a = torch.cat([faces[:, 0], faces[:, 1]])                              # 2F edge endpoints: (v0,v1),(v1,v2)
+     b = torch.cat([faces[:, 1], faces[:, 2]])
+-    f = torch.arange(nv, device=faces.device)
++    # MPS scatter_reduce amin/amax rejects int64. Vertex ids fit in int32.
++    if faces.device.type == "mps":
++        a, b = a.to(torch.int32), b.to(torch.int32)
++        f = torch.arange(nv, device=faces.device, dtype=torch.int32)
++    else:
++        f = torch.arange(nv, device=faces.device)
+     while True:
+         gp = f[f]                                                          # grandparent
+         ga, gb = gp[a], gp[b]
